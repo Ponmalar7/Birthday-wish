@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Surprise</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Birthday!</h1>
+    <p class="subtitle">Put the birthday cap on and smile — I'll detect it!</p>
+
+    <div class="camera-card">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div class="status" id="status">Loading model...</div>
+    </div>
+
+    <button id="revealBtn" disabled class="big-btn">Click me</button>
+    <div class="controls-row">
+      <label for="overlayInput">Overlay text:</label>
+      <input id="overlayInput" type="text" placeholder="Happy Birthday ❤" />
+      <button id="musicToggle" class="big-btn">Play Music</button>
+    </div>
+
+    <section id="gallerySection" class="hidden">
+      <h2>Our Pictures</h2>
+      <div class="upload-area" id="uploadArea">
+        <input id="fileInput" type="file" accept="image/*" multiple>
+        <p>Upload or drag & drop images here to show them.</p>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div style="margin-top:12px">
+        <button id="openSlideshow" class="big-btn">Open Slideshow</button>
+      </div>
+      <div class="instructions">
+        <h3>How to insert pictures</h3>
+        <ul>
+          <li>Click the upload area or drop image files onto it.</li>
+          <li>You can select multiple images at once.</li>
+          <li>Prefer mobile? Use your phone's browser and upload directly.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <small>Tip: Use a bright colored cap (red/blue) for best detection.</small>
+    </footer>
+  </div>
+
+    <!-- Slideshow modal -->
+    <div id="slideshowModal" class="modal hidden">
+      <div class="modal-content">
+        <button id="closeSlide" class="modal-close">✕</button>
+        <div class="slide-wrap fade" id="slideWrap">
+          <img id="slideImg" src="" alt="slide" />
+          <div class="slide-caption" id="slideCaption"></div>
+          <div class="overlay-text-big" id="overlayBig"></div>
+        </div>
+        <div class="modal-controls">
+          <button id="prev">◀</button>
+          <button id="playPause">▶</button>
+          <button id="next">▶▶</button>
+        </div>
+      </div>
+    </div>
+  
+    <audio id="bgMusic" src="assets/music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
