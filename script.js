@@ -42,7 +42,7 @@ async function init(){
 
   status.textContent = 'Loading face model...';
   model = await blazeface.load();
-  status.textContent = 'Model loaded — please wear the birthday cap';
+  status.textContent = 'Ready! — Click the button to start';
   detectLoop();
 }
 
@@ -96,18 +96,18 @@ async function detectLoop(){
         let ratio = count/Math.max(1,total);
         if(ratio > 0.07){
           capDetected = true;
-          status.textContent = 'Birthday cap detected! Click the button.';
-          revealBtn.disabled = false;
+          status.textContent = '✅ Birthday cap detected!';
         }else{
           capDetected = false;
-          status.textContent = 'No cap detected — please wear a bright cap.';
-          revealBtn.disabled = true;
+          status.textContent = 'Face detected — ready to celebrate!';
         }
       }catch(e){ console.warn('sampling error', e); }
     }else{
-      status.textContent = 'No face detected — position face in view.';
-      revealBtn.disabled = true;
+      status.textContent = '📹 Position face in camera view';
     }
+
+    // Always enable the button — no cap required!
+    revealBtn.disabled = false;
 
     await new Promise(r => setTimeout(r, 120));
   }
@@ -138,6 +138,9 @@ revealBtn.addEventListener('click', ()=>{
   // try to load project assets if present
   tryLoadAssets();
 });
+
+// enable button immediately (don't wait for cap detection)
+window.addEventListener('load', ()=>{ revealBtn.disabled = false; });
 
 // upload handling
 fileInput.addEventListener('change', handleFiles);
